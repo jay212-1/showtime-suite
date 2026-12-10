@@ -4,7 +4,7 @@
     "name": "Showtime Suite",
     "color": "#a78bfa",
     "releases": "Cheter0410/showtime-suite-releases",
-    "tagline": "Free tools for live shows: playback, presentations, projection, planning and network monitoring. One launcher installs, updates and starts them.",
+    "tagline": "Free tools for live shows: playback, presentations, projection, planning, network monitoring and the click for the band. One launcher installs, updates and starts them.",
     "macos": { "suffix": ".dmg" },
     "windows": { "prefix": "Showtime-Suite-Setup-", "suffix": ".exe" },
     "linux": { "suffix": "-linux-x86_64.tar.gz" },
@@ -120,6 +120,26 @@
         ["Pre-show check", "Every check once, sign-off with your name, a report as HTML and CSV."],
         ["Status page", "A read-only view for phones of the crew in the same network."],
         ["From Blueprint", "Take over the devices of a Blueprint project, with presets from their model."]
+      ]
+    },
+    {
+      "id": "maestro",
+      "name": "Maestro",
+      "color": "#f97316",
+      "releases": "jay212-1/maestro-releases",
+      "tagline": "Click, cues and conductor screen, in the ear and on the stage.",
+      "intro": "The click and the cues for the band: songs with their tempo maps, a click in the in-ears, cues and announcements at the right bar, and a conductor screen on stage. Follows Show Master's timecode or runs with GO.",
+      "macos": { "suffix": ".dmg" },
+      "windows": { "prefix": "Maestro-Setup-", "suffix": ".exe" },
+      "linux": { "suffix": "-linux-x86_64.tar.gz" },
+      "features": [
+        ["Songs with tempo maps", "Bars, tempo changes, odd times like 6/8 and gliding tempos, tap tempo. Text entries in the setlist for what is said between the songs."],
+        ["The click", "Accented first beat, clicks between the beats, three sounds and their levels, on any outputs of the audio interface."],
+        ["Cues and announcements", "Cues at a bar with a colour and a streamer that counts in; spoken by the computer's voice or played from a WAV file, on outputs of their own."],
+        ["Conductor screen", "Bar, beat, tempo, the cue now and the next one, on a monitor of its own and as an NDI source. What it shows is set per show."],
+        ["EDIT and SHOW", "Prepare in EDIT; SHOW has big buttons and keys (Space: GO, Esc: STOP) and nothing can be changed by accident."],
+        ["Timecode and Show Master", "Songs start on MTC over RTP-MIDI or on LTC; Show Master can also start them over HTTP or OSC."],
+        ["Made for the show", "The click runs in a process of its own: if the window goes, the song plays on. Setlists come from Blueprint, a short setup prepares a new show."]
       ]
     }
   ]
