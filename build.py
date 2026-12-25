@@ -1,62 +1,129 @@
 #!/usr/bin/env python3
-"""Builds the Showtime Suite website from site.json.
+"""Builds the Showtime Suite website from site.json and icons.json.
 
     python3 build.py
 
-Writes index.html and <app>/index.html. Screenshots are picked up from
-img/<app>-1.png, img/<app>-2.png, ... (in that order). Downloads are not
-written into the pages: downloads.js reads the newest release of each app
-from GitHub in the browser, so a new release needs no new build.
+Writes index.html and <app>/index.html. Screenshots are img/<app>-1.png,
+img/<app>-2.png, ... in that order; their descriptions are the app's "shots"
+in site.json. Downloads are not written into the pages: downloads.js reads the
+releases of each app from GitHub in the browser, so a new release needs no new
+build. Without an answer from GitHub the buttons open the release page.
 """
 
 import glob
 import html
 import json
 import os
+import struct
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
-E = html.escape
+ICONS = json.load(open(os.path.join(ROOT, "icons.json"), encoding="utf-8"))
+APPS = {a["id"]: a for a in SITE["apps"]}
+SYSTEMS = (("macos", "macOS"), ("windows", "Windows"), ("linux", "Linux"))
 
 
-def shots(app_id):
-    files = sorted(
-        glob.glob(os.path.join(ROOT, "img", f"{app_id}-[0-9]*.png")),
-        key=lambda p: int(p.rsplit("-", 1)[1].split(".")[0]),
+def E(text):
+    return html.escape(text, quote=True)
+
+
+def icon(name):
+    """A symbol of the apps (ui_buttons.rs), drawn on a grid from -1 to 1."""
+    return f'<svg class="i" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def block(name):
+    return f'<span class="block">{icon(name)}</span>'
+
+
+def own(app):
+    """The app's colour and the ink on it, as in its theme.rs."""
+    return f'--own: {app["color"]}; --on: {app["on"]}'
+
+
+def picture(app, n, up, lazy=True):
+    """The n-th screenshot (from 1) with its size and description."""
+    name = f'img/{app["id"]}-{n}.png'
+    with open(os.path.join(ROOT, name), "rb") as f:
+        w, h = struct.unpack(">II", f.read(24)[16:24])
+    alt = E(app["shots"][n - 1])
+    load = ' loading="lazy"' if lazy else ""
+    return f'<img src="{up}{name}" width="{w}" height="{h}" alt="{alt}"{load}>'
+
+
+def check_shots(app):
+    files = glob.glob(os.path.join(ROOT, "img", f'{app["id"]}-[0-9]*.png'))
+    if len(files) != len(app["shots"]):
+        raise SystemExit(f'{app["id"]}: {len(files)} pictures, {len(app["shots"])} descriptions')
+
+
+def button(app, href, text, symbol, cls="", attrs=""):
+    return (
+        f'<a class="{("btn " + cls).strip()}" href="{href}"{attrs}>'
+        f'{block(symbol)}<span class="word">{E(text)}</span></a>'
     )
-    return [os.path.basename(f) for f in files]
 
 
-def platforms(app):
-    """The download rules for downloads.js, as a data attribute."""
-    rules = {}
-    for os_name in ("macos", "windows", "linux"):
-        if app.get(os_name):
-            rules[os_name] = app[os_name]
-    return E(json.dumps(rules), quote=True)
+def downloads(app):
+    page = f'https://github.com/{app["releases"]}/{app.get("fallback", "releases/latest")}'
+
+    def one(rule, label, cls="", attrs=""):
+        rule = E(json.dumps(rule))
+        return button(app, page, label, "Import", cls, f' data-rule="{rule}"{attrs}')
+
+    main = "".join(
+        one(app[key], name, "", f' data-os="{key}"') for key, name in SYSTEMS if app.get(key)
+    )
+    extra = ""
+    if app.get("extra"):
+        extra = (
+            f'<p class="note">{E(app["extra_note"])}</p><div class="row">'
+            + "".join(one(x, x["label"], "quiet") for x in app["extra"])
+            + "</div>"
+        )
+    return (
+        f'<div class="downloads" data-releases="{E(app["releases"])}">'
+        f'<div class="row">{main}</div>'
+        f'<p class="ver"><span role="status">The buttons open the release page.</span> '
+        f'<a href="{page}">Releases on GitHub</a></p>{extra}</div>'
+    )
 
 
-def page(title, description, body, depth, color):
+def page(title, description, body, depth, app, here=None):
     up = "../" * depth
+    nav = "".join(
+        button(
+            a,
+            f'{up}{a["id"]}/index.html',
+            a["name"],
+            a["icon"],
+            "quiet",
+            f' style="{own(a)}"' + (' aria-current="page"' if a["id"] == here else ""),
+        )
+        for a in SITE["apps"]
+    )
+    home = ' aria-current="page"' if here is None else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="description" content="{E(description, quote=True)}">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="{up}img/showtime-suite.png">
+<meta name="description" content="{E(description)}">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#15181c">
+<link rel="icon" href="{up}img/{app["id"]}.png">
 <link rel="stylesheet" href="{up}style.css">
 </head>
-<body style="--accent: {color}">
+<body style="{own(app)}">
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="{up}index.html"><img src="{up}img/showtime-suite.png" alt="">Showtime Suite</a>
-  <nav>{"".join(f'<a href="{up}{a["id"]}/index.html">{E(a["name"])}</a>' for a in SITE["apps"])}</nav>
+  <a class="brand" href="{up}index.html"{home}><img src="{up}img/showtime-suite.png" width="32" height="32" alt=""><span>Showtime Suite</span></a>
+  <nav aria-label="Apps">{nav}</nav>
 </div></header>
 {body}
 <footer><div class="wrap">
-  <p>Showtime Suite – free tools for live shows. After a new version, the Windows and Linux files follow the Mac shortly.</p>
+  <p>Showtime Suite: free tools for live shows. The files for Windows and Linux can come later than those for the Mac; the buttons always lead to the newest one there is for each system.</p>
   <p>NDI® is a registered trademark of Vizrt NDI AB. All other names belong to their owners.</p>
 </div></footer>
 <script src="{up}downloads.js" defer></script>
@@ -65,85 +132,86 @@ def page(title, description, body, depth, color):
 """
 
 
-def downloads(app, primary=True):
-    extra = ""
-    if app.get("extra"):
-        extra = (
-            f' data-extra="{E(json.dumps(app["extra"]), quote=True)}"'
-        )
+def section(title, body, cls="", ident=""):
+    ident = f' id="{ident}"' if ident else ""
+    return f'<section class="{("wrap " + cls).strip()}"{ident}><h2>{E(title)}</h2>{body}</section>'
+
+
+def tiles(features):
     return (
-        f'<div class="downloads" data-releases="{E(app["releases"])}" data-rules="{platforms(app)}"{extra}'
-        f' data-primary="{"1" if primary else ""}">'
-        f'<a class="btn main" href="https://github.com/{E(app["releases"])}/releases/latest">Download</a>'
-        f'<span class="ver">newest version on GitHub</span></div>'
+        '<div class="tiles">'
+        + "".join(
+            f'<div class="tile">{block(i)}<div><h3>{E(t)}</h3><p>{E(d)}</p></div></div>'
+            for i, t, d in features
+        )
+        + "</div>"
     )
 
 
 def index():
     s = SITE["suite"]
-    cards = []
-    for a in SITE["apps"]:
-        shot = shots(a["id"])
-        pic = f'<img class="peek" src="img/{shot[-1]}" alt="" loading="lazy">' if shot else ""
-        cards.append(
-            f'<a class="card" href="{a["id"]}/index.html" style="--accent: {a["color"]}">'
-            f'<div class="card-head"><img class="icon" src="img/{a["id"]}.png" alt=""><h3>{E(a["name"])}</h3></div>'
-            f'<p>{E(a["tagline"])}</p>{pic}<span class="more">More about {E(a["name"])} ›</span></a>'
-        )
-    suite_shots = shots(s["id"])
-    suite_pic = (
-        f'<img class="hero-shot" src="img/{suite_shots[0]}" alt="Showtime Suite with its app cards">'
-        if suite_shots
-        else ""
+    rows = "".join(
+        f'<li><a class="cue" href="{a["id"]}/index.html" style="{own(a)}">{block(a["icon"])}'
+        f'<span class="text"><strong>{E(a["name"])}</strong><span>{E(a["tagline"])}</span></span>'
+        f'<span class="peek" aria-hidden="true"><img src="img/{a["id"]}-1.png" alt="" loading="lazy"></span></a></li>'
+        for a in SITE["apps"]
     )
-    feats = "".join(f"<li>{E(f)}</li>" for f in s["features"])
-    body = f"""<main>
-<section class="hero"><div class="wrap hero-grid">
+
+    def mark(app_id):
+        a = APPS[app_id]
+        return f'<span class="mark" style="{own(a)}">{block(a["icon"])}<span class="word">{E(a["name"])}</span></span>'
+
+    links = "".join(
+        f'<li><span class="pair">{mark(a)}<span class="to">{icon("Right")}<span class="hidden">to</span></span>{mark(b)}</span>'
+        f"<p>{E(text)}</p></li>"
+        for a, b, text in s["links"]
+    )
+    install = "".join(f"<dt>{E(k)}</dt><dd>{E(v)}</dd>" for k, v in s["install"])
+    body = f"""<main id="main">
+<section class="wrap hero">
   <div>
-    <img class="hero-icon" src="img/showtime-suite.png" alt="">
     <h1>Showtime Suite</h1>
     <p class="lead">{E(s["tagline"])}</p>
     {downloads(s)}
-    <p class="small">For macOS, Windows and Linux. Install Showtime Suite once; it installs and updates the other apps.</p>
   </div>
-  {suite_pic}
-</div></section>
-<section class="wrap"><h2>The apps</h2><div class="cards">{"".join(cards)}</div></section>
-<section class="wrap launcher"><h2>The launcher</h2><ul class="ticks">{feats}</ul></section>
+  <figure class="shot"><a href="img/{s["id"]}-1.png">{picture(s, 1, "", lazy=False)}</a></figure>
+</section>
+{section("The apps", f'<ul class="cues">{rows}</ul>')}
+{section("How they work together", f'<ul class="links">{links}</ul>')}
+{section("The launcher", f'<p class="intro">{E(s["launcher"])}</p>' + tiles(s["features"]))}
+{section("Systems and first start", f'<dl class="facts">{install}</dl>', ident="install")}
 </main>"""
-    return page("Showtime Suite – tools for live shows", s["tagline"], body, 0, s["color"])
+    return page("Showtime Suite – tools for live shows", s["tagline"], body, 0, s)
 
 
 def app_page(a):
-    shot = shots(a["id"])
-    gallery = ""
-    if shot:
-        gallery = '<section class="wrap gallery">' + "".join(
-            f'<figure><img src="../img/{f}" alt="{E(a["name"])} screenshot" loading="lazy"></figure>'
-            for f in shot
-        ) + "</section>"
-    feats = "".join(
-        f'<div class="feat"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in a["features"]
+    shots = "".join(
+        f'<figure class="shot"><a href="../img/{a["id"]}-{n}.png">{picture(a, n, "../", lazy=n > 1)}</a>'
+        f"<figcaption>{E(text)}</figcaption></figure>"
+        for n, text in enumerate(a["shots"], 1)
     )
-    extra = ""
-    if a.get("extra"):
-        extra = f'<p class="small">{E(a.get("extra_note", ""))}</p>'
-    systems = "macOS, Windows and Linux" if a.get("linux") else "macOS and Windows"
-    body = f"""<main>
-<section class="hero app"><div class="wrap">
-  <div class="title"><img class="hero-icon" src="../img/{a["id"]}.png" alt=""><h1>{E(a["name"])}</h1></div>
+    names = [name for key, name in SYSTEMS if a.get(key)]
+    systems = " and ".join([", ".join(names[:-1]), names[-1]])
+    if not a.get("linux"):
+        systems += ". There is no Linux version yet"
+    needs = "".join(f"<li>{E(n)}</li>" for n in a["needs"])
+    body = f"""<main id="main">
+<section class="wrap hero app">
+  <div class="title"><img src="../img/{a["id"]}.png" width="96" height="96" alt=""><h1>{E(a["name"])}</h1></div>
   <p class="lead">{E(a["intro"])}</p>
   {downloads(a)}
-  {extra}
-  <p class="small">For {systems}. Easiest with <a href="../index.html">Showtime Suite</a>, which also keeps it up to date.</p>
-</div></section>
-{gallery}
-<section class="wrap"><h2>What it does</h2><div class="feats">{feats}</div></section>
+</section>
+<section class="wrap gallery n{len(a["shots"])}" aria-label="Screenshots">{shots}</section>
+{section("What it does", tiles(a["features"]))}
+{section("What it needs", f'''<ul class="needs"><li>{systems}. <a href="../index.html#install">Versions and the first start</a>.</li>{needs}
+<li>The easiest way to install it is <a href="../index.html">Showtime Suite</a>, which also keeps it up to date.</li></ul>''')}
 </main>"""
-    return page(f"{a['name']} – Showtime Suite", a["tagline"], body, 1, a["color"])
+    return page(f"{a['name']} – Showtime Suite", a["tagline"], body, 1, a, a["id"])
 
 
 def main():
+    for app in [SITE["suite"], *SITE["apps"]]:
+        check_shots(app)
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index())
     for a in SITE["apps"]:
