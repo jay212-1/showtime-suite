@@ -24,12 +24,13 @@
       ["maestro", "showmaster", "Maestro exports click, cues and stems as audio files, Show Master plays them."],
       ["showmaster", "maestro", "Show Master sends timecode, Maestro's conductor screens follow it."],
       ["showmaster", "lantern", "A cue in Show Master fires GO, a slide or blackout in Lantern."],
+      ["showmaster", "beamweave", "A cue in Show Master fires GO, a scene or blackout in Beamweave."],
       ["pulse", "showmaster", "When a device turns red in Pulse, Show Master can show it in its window and on the tablets."]
     ],
     "install": [
       ["macOS", "macOS 11 or newer, Apple Silicon or Intel. The apps are not notarized by Apple, so macOS stops the first start. Allow it under System Settings › Privacy & Security › Open Anyway."],
       ["Windows", "64-bit. The installers are not signed. If SmartScreen appears, choose More info › Run anyway."],
-      ["Linux", "64-bit Intel or AMD. Unpack the archive and start the program inside. The launcher runs from glibc 2.31, the apps need glibc 2.44 or newer, so a current distribution. There is no Linux version of Beamweave yet."]
+      ["Linux", "64-bit Intel or AMD. Unpack the archive and start the program inside. The launcher runs from glibc 2.31, the apps need glibc 2.44 or newer, so a current distribution."]
     ],
     "shots": ["The launcher with all six apps installed and up to date."]
   },
@@ -48,7 +49,7 @@
       "linux": {"suffix": "-linux-x86_64.tar.gz"},
       "features": [
         ["List", "Cue list with playhead", "GO fires the cue at the playhead and moves on. Groups, wait times, follow-ons and loops."],
-        ["Sound", "Cue types", "Audio, fades, MIDI (with SysEx and MSC), OSC, HTTP, timecode, control cues and Lantern. On the Mac also Apple Music and Spotify, for music before and after the show."],
+        ["Sound", "Cue types", "Audio, fades, MIDI (with SysEx and MSC), OSC, HTTP, timecode, control cues, Lantern and Beamweave. On the Mac also Apple Music and Spotify, for music before and after the show."],
         ["Clock", "Timecode", "LTC as audio, MTC and RTP-MIDI at the same time. Cues can fire at timecode times."],
         ["Settings", "Edit, Rehearsal, Live", "Edit has the waveform and the routing matrix. Rehearsal jumps back and forth with the timecode and keeps notes. Live is read-only with big buttons."],
         ["Screen", "Tablet remote", "Open showmaster.local on a phone or tablet: a view, a remote with GO and PANIC, and a stage display. Pair with a QR code."],
@@ -72,7 +73,7 @@
       "windows": {"prefix": "Lantern-Setup-", "suffix": ".exe"},
       "linux": {"suffix": "-linux-x86_64.tar.gz"},
       "features": [
-        ["Image", "Files", "PowerPoint, .odp, .key and PDF. Every slide is drawn in the resolution of the output."],
+        ["Image", "Files", "PowerPoint, .odp, .key, PDF and pictures. Every slide is drawn in the resolution of the output."],
         ["List", "Edit and Live", "Slide list with thumbnails, on air and next, large GO+ and GO−, blackout, notes and clocks. In Live nothing can be changed by accident."],
         ["Next", "Builds", "Shapes and bullet points that come with a click in PowerPoint come with GO, step by step. Other animations inside a slide are not played; it shows its final state."],
         ["Video", "Video and sound", "Videos in slides play in their place with their sound: at once, with a click or with GO. At the end they hold, loop or go on."],
@@ -91,22 +92,32 @@
       "on": "#1c0811",
       "icon": "Shape",
       "releases": "Cheter0410/beamweave-releases",
-      "tagline": "Projection mapping, LED pixel mapping and NDI.",
-      "intro": "Map video onto surfaces, line up several projectors in one 3D room, and drive LED strips from the same picture.",
+      "tagline": "Projection mapping: media, surfaces and projectors on one canvas, with a cue list.",
+      "intro": "Projection mapping for stages and buildings. Media, surfaces and projectors lie on one flat canvas. Scenes run as a cue list with GO, from the window, over OSC or from Show Master.",
       "macos": {"suffix": ".dmg"},
       "windows": {"prefix": "Beamweave-Setup-", "suffix": ".exe"},
-      "linux": null,
+      "linux": {"suffix": "-linux-x86_64.tar.gz"},
       "features": [
-        ["Shape", "Surfaces", "Quads with correct perspective, triangles, ellipses, grid warps up to 12×12 and polygon masks."],
-        ["Video", "Sources", "Video files with sound, cameras and capture cards, images, NDI inputs, live-editable shaders and colours."],
-        ["Screen", "Several projectors", "Each with its own resolution, corner correction and soft edges for overlaps."],
-        ["Grid", "3D room", "Projectors and surfaces share one room, so several projectors line up on the same place."],
-        ["Light", "LED pixel mapping", "Strips and matrices sample the picture and go out as Art-Net or sACN."],
-        ["Network", "NDI out", "A projector's picture can be published as an NDI source on the network."],
-        ["Settings", "Control", "MIDI learn, OSC, keyboard and scenes with fades. Undo, autosave and a manual."]
+        ["Image", "Media library", "Videos with sound, pictures, cameras and capture cards, NDI inputs, live-editable shaders and colours. Files that were moved are found again."],
+        ["Shape", "Surfaces", "Quads with correct perspective, triangles, ellipses, meshes and free shapes with curves. Each can be a mask, inside or outside, with a soft edge."],
+        ["Eye", "Input view", "Choose which part of its medium a surface shows. Several surfaces can share one medium as one picture."],
+        ["Edit", "Lining up on site", "Snapping, guides, a magnifier, numbers for every point and arrow keys down to a tenth of a pixel. Groups, lock and solo."],
+        ["Settings", "Looks", "Brightness, contrast, saturation, hue, tint, blend modes and up to three effects per surface."],
+        ["Screen", "Projectors", "Each shows a part of the canvas, with corner and mesh correction and colour balance. Soft edges come from the overlap. A test picture and Identify for setting up."],
+        ["List", "Scenes as a cue list", "GO and Back, a fade per scene, and going on after a time or when the videos end. Scenes do not store the geometry: after realigning on site they are all still right."],
+        ["Play", "Live page", "A large GO, all scenes, previews of the projectors and the time the videos have left."],
+        ["Network", "Control and NDI", "OSC, MIDI learn, keyboard and cues in Show Master. A projector's picture can go out over NDI."]
       ],
-      "needs": ["Video playback and the NDI runtime are included."],
-      "shots": ["The start page of Beamweave.", "Setup: choosing the projector and showing the alignment pattern."]
+      "needs": [
+        "Video playback is included. On the Mac and Windows the NDI runtime is included too; on Linux install it from ndi.video if you need NDI.",
+        "Projects from 1.x open. LED fixtures and DMX are no longer part of Beamweave and are left out; a copy of the old file is kept.",
+        "Linux: 64-bit Intel or AMD, glibc 2.44 or newer (a current distribution)."
+      ],
+      "shots": [
+        "Map: the media, the surfaces on the canvas and the settings of the selected one.",
+        "Projectors: two projectors share the canvas, with soft edges where they overlap.",
+        "Live: the scenes as a cue list, the GO button and what the projectors show."
+      ]
     },
     {
       "id": "blueprint",
@@ -122,7 +133,7 @@
       "linux": {"suffix": "-linux-x86_64.tar.gz"},
       "features": [
         ["User", "One project per production", "Cast, roles with their casting, scenes, transmitters and locations. Change a name in one place."],
-        ["Table", "Tables like a spreadsheet", "Keyboard first, several rows at once, drag to reorder, copy and paste with Excel or Numbers."],
+        ["Table", "Tables like a spreadsheet", "Keyboard first, several rows at once, sort, filter, drag to reorder, copy and paste with Excel or Numbers."],
         ["Grid", "Mic plan", "Scene × transmitter matrix, swaps, casts of the day, spares in one click, DCAs, batteries and frequencies. Clashes are marked."],
         ["Music", "Setlists", "A song library, breaks and encores, times of day, printed on one page as large as fits."],
         ["Link", "Patch", "Devices, multicores and network lines, input and output patch with the whole signal path. Cables and stands are counted."],
@@ -154,7 +165,7 @@
       "extra_note": "Pulse Agent is a small read-only helper for the other show computers. It tells Pulse about CPU, memory, free disk space, whether the show programs run and what Lantern, Maestro and Beamweave report about themselves.",
       "features": [
         ["Warning", "One light", "Green, yellow or red, with the reason in plain words, per area and overall. Known problems can be acknowledged."],
-        ["Search", "Checks", "Ping without admin rights, TCP ports, console queries, Art-Net and sACN universes, Dante and NDI, projectors over PJLink. Pulse only asks; it does not change a device. The one exception is its own NDI Screen player, and only on a click."],
+        ["Search", "Checks", "Ping without admin rights, TCP ports, console queries, Art-Net and sACN universes, Dante and NDI, projectors over PJLink. The search covers every network of the computer. Pulse only asks; it does not change a device. The one exception is its own NDI Screen player, and only on a click."],
         ["List", "24 presets", "X32 / M32, X Air, Wing, Soundcraft Si, grandMA3, Dante, NDI, Art-Net, sACN, switches, projectors, show computers and more."],
         ["Network", "Switches", "Load, speed, errors and PoE of every port over SNMP. When a switch fails, Pulse raises one alarm for it and not one per device behind it."],
         ["Clock", "Timecode", "Listens to MTC or LTC and reports a wrong frame rate and dropouts."],
