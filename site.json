@@ -79,6 +79,7 @@
         ["Video", "Video and sound", "Videos in slides play in their place with their sound: at once, with a click or with GO. At the end they hold, loop or go on."],
         ["Clock", "GO or timecode", "Trigger slides with a button, a clicker, OSC or Show Master, or at timecode (LTC, MTC, RTP-MIDI)."],
         ["Screen", "Outputs", "Full screen on one display or several, and as an NDI source. A moving test picture for setting up."],
+        ["Eye", "Preview output", "What the next GO brings, full screen on a display of its own, as its own NDI source, or both. A blackout does not touch it."],
         ["Text", "Stage display", "Time, countdown, messages, the slide now and next and the notes, on a display, over NDI or in a browser."],
         ["Network", "Web remote and show log", "A remote page for a phone or tablet. Every cue is logged with time of day and timecode."]
       ],
