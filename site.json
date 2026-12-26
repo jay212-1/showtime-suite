@@ -30,7 +30,7 @@
     "install": [
       ["macOS", "macOS 11 or newer, Apple Silicon or Intel. The apps are not notarized by Apple, so macOS stops the first start. Allow it under System Settings › Privacy & Security › Open Anyway."],
       ["Windows", "64-bit. The installers are not signed. If SmartScreen appears, choose More info › Run anyway."],
-      ["Linux", "64-bit Intel or AMD. Unpack the archive and start the program inside. The launcher runs from glibc 2.31, the apps need glibc 2.44 or newer, so a current distribution."]
+      ["Linux", "64-bit Intel or AMD. Unpack the archive and start the program inside. Everything runs on Ubuntu 22.04 and newer, and on other distributions with glibc 2.31 or newer."]
     ],
     "shots": ["The launcher with all six apps installed and up to date."]
   },
@@ -57,7 +57,7 @@
         ["Network", "Stream Deck and Companion", "Buttons reach every command over the local HTTP interface or OSC."],
         ["Folder", "Show packages", "Show and audio files in one file for another computer. Cue sheets as PDF or CSV."]
       ],
-      "needs": ["Linux: 64-bit Intel or AMD, glibc 2.44 or newer (a current distribution)."],
+      "needs": ["Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
       "shots": ["Live: the next cue with its note, the cues after it, the clocks, the event log and the GO button.", "Edit: the cue list with a group, timecode cues and a playlist; below it the waveform of the selected audio cue."]
     },
     {
@@ -82,7 +82,7 @@
         ["Text", "Stage display", "Time, countdown, messages, the slide now and next and the notes, on a display, over NDI or in a browser."],
         ["Network", "Web remote and show log", "A remote page for a phone or tablet. Every cue is logged with time of day and timecode."]
       ],
-      "needs": ["PowerPoint, Keynote and .odp files need LibreOffice. If it is missing, Lantern installs it with one click. PDFs work without it.", "NDI output needs the NDI runtime, for example from the free NDI Tools.", "Linux: 64-bit Intel or AMD, glibc 2.44 or newer (a current distribution)."],
+      "needs": ["PowerPoint, Keynote and .odp files need LibreOffice. If it is missing, Lantern installs it with one click. PDFs work without it.", "NDI output needs the NDI runtime, for example from the free NDI Tools.", "Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
       "shots": ["The slide on air, the next one, the speaker notes and the GO button.", "Edit: the settings of one slide, with its trigger and its transition."]
     },
     {
@@ -111,7 +111,7 @@
       "needs": [
         "Video playback is included. On the Mac and Windows the NDI runtime is included too; on Linux install it from ndi.video if you need NDI.",
         "Projects from 1.x open. LED fixtures and DMX are no longer part of Beamweave and are left out; a copy of the old file is kept.",
-        "Linux: 64-bit Intel or AMD, glibc 2.44 or newer (a current distribution)."
+        "Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."
       ],
       "shots": [
         "Map: the media, the surfaces on the canvas and the settings of the selected one.",
@@ -142,7 +142,7 @@
         ["Import", "Import and export", "Rows from CSV and spreadsheets, tables as CSV, and an exchange file for Pulse and Maestro."],
         ["Save", "Saving", "Autosave every 20 seconds, backups, undo, and recovery after a crash."]
       ],
-      "needs": ["Linux: 64-bit Intel or AMD, glibc 2.44 or newer (a current distribution)."],
+      "needs": ["Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
       "shots": ["The mic plot of a musical: who wears which transmitter in which scene. A red frame marks a problem.", "The stage plot of a band, with its symbols, sizes and input numbers.", "The input patch: source, microphone, stand, stage box and desk channels."]
     },
     {
@@ -175,7 +175,7 @@
         ["Check", "Pre-show check", "Every check once, sign-off with your name, a report as HTML and CSV."],
         ["Screen", "Status page", "A read-only view for phones of the crew in the same network."]
       ],
-      "needs": ["Allow incoming connections when the system asks. Otherwise Pulse cannot see Art-Net, sACN, Dante and NDI announcements.", "Linux: 64-bit Intel or AMD, glibc 2.44 or newer (a current distribution)."],
+      "needs": ["Allow incoming connections when the system asks. Otherwise Pulse cannot see Art-Net, sACN, Dante and NDI announcements.", "Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
       "shots": ["Monitor: the devices of a venue by area. Two devices do not answer, so the light is yellow.", "The pre-show check after a run: all devices with their results, then the sign-off.", "Diagnose: latency, jitter, loss and the answers of one device over time."]
     },
     {
@@ -200,7 +200,7 @@
         ["Clock", "Follows timecode", "MTC over RTP-MIDI, or LTC on an audio input. Show Master sends both."],
         ["Lock", "Edit and Show", "Show locks the setlist and displays the timecode, the song with bar and beat, and what comes next."]
       ],
-      "needs": ["NDI output needs the NDI runtime, for example from the free NDI Tools.", "Linux: 64-bit Intel or AMD, glibc 2.44 or newer (a current distribution)."],
+      "needs": ["NDI output needs the NDI runtime, for example from the free NDI Tools.", "Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
       "shots": ["Edit: the setlist, and a song's timeline with its tempo, cues and stems.", "Export: which channels the files carry, their format and the songs.", "The conductor screen: bar and beat, the next cue and the line that runs towards it."]
     }
   ]
