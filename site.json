@@ -52,6 +52,7 @@
         ["Sound", "Cue types", "Audio, fades, MIDI (with SysEx and MSC), OSC, HTTP, timecode, control cues, Lantern and Beamweave. On the Mac also Apple Music and Spotify, for music before and after the show."],
         ["Clock", "Timecode", "LTC as audio, MTC and RTP-MIDI at the same time. Cues can fire at timecode times."],
         ["Settings", "Edit, Rehearsal, Live", "Edit has the waveform and the routing matrix. Rehearsal jumps back and forth with the timecode and keeps notes. Live is read-only with big buttons."],
+        ["Check", "Checks before the show", "A tab in Rehearsal: is every device there, a voice names each output, a timecode test, test pictures on Lantern and Beamweave, and buttons for work light or other looks on the lighting console. Blocked in Live."],
         ["Screen", "Tablet remote", "Open showmaster.local on a phone or tablet: a view, a remote with GO and PANIC, and a stage display. Pair with a QR code."],
         ["Duplicate", "Backup computer", "A second computer with the same show plays along with its control outputs silent, and takes over when the first one fails. The sound is switched outside, for example at the desk."],
         ["Network", "Stream Deck and Companion", "Buttons reach every command over the local HTTP interface or OSC."],
@@ -78,7 +79,7 @@
         ["Next", "Builds", "Shapes and bullet points that come with a click in PowerPoint come with GO, step by step. Other animations inside a slide are not played; it shows its final state."],
         ["Video", "Video and sound", "Videos in slides play in their place with their sound: at once, with a click or with GO. At the end they hold, loop or go on."],
         ["Clock", "GO or timecode", "Trigger slides with a button, a clicker, OSC or Show Master, or at timecode (LTC, MTC, RTP-MIDI)."],
-        ["Screen", "Outputs", "Full screen on one display or several, and as an NDI source. A moving test picture for setting up."],
+        ["Screen", "Outputs", "Full screen on one display or several, and as an NDI source. A moving test picture and a sound test for each output for setting up."],
         ["Eye", "Preview output", "What the next GO brings, full screen on a display of its own, as its own NDI source, or both. A blackout does not touch it."],
         ["Text", "Stage display", "Time, countdown, messages, the slide now and next and the notes, on a display, over NDI or in a browser."],
         ["Network", "Web remote and show log", "A remote page for a phone or tablet. Every cue is logged with time of day and timecode."]
@@ -104,7 +105,7 @@
         ["Eye", "Input view", "Choose which part of its medium a surface shows. Several surfaces can share one medium as one picture."],
         ["Edit", "Lining up on site", "Snapping, guides, a magnifier, numbers for every point and arrow keys down to a tenth of a pixel. Groups, lock and solo."],
         ["Settings", "Looks", "Brightness, contrast, saturation, hue, tint, blend modes and up to three effects per surface."],
-        ["Screen", "Projectors", "Each shows a part of the canvas, with corner and mesh correction and colour balance. Soft edges come from the overlap. A test picture and Identify for setting up."],
+        ["Screen", "Projectors", "Each shows a part of the canvas, with corner and mesh correction and colour balance. Soft edges come from the overlap. A moving test picture on all of them and Identify for setting up."],
         ["List", "Scenes as a cue list", "GO and Back, a fade per scene, and going on after a time or when the videos end. Scenes do not store the geometry: after realigning on site they are all still right."],
         ["Play", "Live page", "A large GO, all scenes, previews of the projectors and the time the videos have left."],
         ["Network", "Control and NDI", "OSC, MIDI learn, keyboard and cues in Show Master. A projector's picture can go out over NDI."]
