@@ -155,6 +155,11 @@ footer p + p { margin-top: 8px; }
   .facts dt { padding-bottom: 0; }
   .facts dd { padding-top: 4px; border-top: 0; }
 }
+@media (max-width: 400px) {
+  /* Room for the suite's icon beside seven symbols */
+  .top .btn { --h: 36px; }
+  .top nav { gap: 2px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .btn, .btn .block, .cue, .cue .block, .shot a { transition: background-color .12s, box-shadow .12s; }

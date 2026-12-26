@@ -7,7 +7,7 @@
     "icon": "Grid",
     "releases": "Cheter0410/showtime-suite-releases",
     "fallback": "releases",
-    "tagline": "Six free tools for live shows: show control, presentations, projection, planning, click tracks and network monitoring. One launcher installs, updates and starts them.",
+    "tagline": "Seven free tools for live shows: show control, presentations, projection, planning, signal paths, click tracks and network monitoring. One launcher installs, updates and starts them.",
     "macos": {"suffix": ".dmg"},
     "windows": {"prefix": "Showtime-Suite-Setup-", "suffix": ".exe"},
     "linux": {"suffix": "-linux-x86_64.tar.gz"},
@@ -32,7 +32,7 @@
       ["Windows", "64-bit. The installers are not signed. If SmartScreen appears, choose More info › Run anyway."],
       ["Linux", "64-bit Intel or AMD. Unpack the archive and start the program inside. Everything runs on Ubuntu 22.04 and newer, and on other distributions with glibc 2.31 or newer."]
     ],
-    "shots": ["The launcher with all six apps installed and up to date."]
+    "shots": ["The launcher with the apps installed and up to date."]
   },
   "apps": [
     {
@@ -202,6 +202,32 @@
       ],
       "needs": ["NDI output needs the NDI runtime, for example from the free NDI Tools.", "Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
       "shots": ["Edit: the setlist, and a song's timeline with its tempo, cues and stems.", "Export: which channels the files carry, their format and the songs.", "The conductor screen: bar and beat, the next cue and the line that runs towards it."]
+    },
+    {
+      "id": "trace",
+      "name": "Trace",
+      "color": "#a78bfa",
+      "on": "#160c2c",
+      "icon": "Trace",
+      "releases": "jay212-1/trace-releases",
+      "tagline": "Signal paths: draw devices and cables, follow a signal, see what a failure takes down.",
+      "intro": "Plans the signal paths of a show or a broadcast. Draw the devices and the cables between them, follow a signal from its source to where it ends up, and switch things off to see what still arrives.",
+      "macos": {"suffix": ".dmg"},
+      "windows": {"prefix": "Trace-Setup-", "suffix": ".exe"},
+      "linux": {"suffix": "-linux-x86_64.tar.gz"},
+      "features": [
+        ["Edit", "Devices and cables", "Devices with named ports. Drag from port to port, or onto a device to take its first free port that fits."],
+        ["Network", "Every kind of signal", "Video with NDI, audio, lighting, network, intercom, control, sync and power, each in its colour and shown or hidden per sheet."],
+        ["Link", "Follow a signal", "Click a device, a port or a cable and its whole path lights up. For a destination it lists what has no spare."],
+        ["Power", "Play through a failure", "Switch devices, cables or the power off. See what goes dark, what loses sources and what runs on a backup."],
+        ["Check", "Checks", "Plugs that do not fit, missing converters, sockets used twice, feedback, network rings and long cables."],
+        ["Grid", "Racks", "Put racks together from the front, unit by unit. Keep whole racks with their cabling for the next plan."],
+        ["Folder", "Device library", "General devices, real models and USB interfaces, and your own devices."],
+        ["List", "Cable list", "Labels, lengths and what to pack, also as CSV."],
+        ["Print", "Prints", "PDF in A4, A3 or A2, with the racks on pages of their own, or a PNG."]
+      ],
+      "needs": ["Where one cable carries many channels (Dante, AES50, a mixer), a path shows everything the signal can reach. How channels are routed inside a desk is not part of the plan.", "Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
+      "shots": ["Failure: a converter and an encoder are switched off. The stream still runs on the backup, but without the slides.", "Follow: everywhere the picture of the slides computer goes.", "The racks page: a rack from the front, what is in it and which cables leave it."]
     }
   ]
 }
