@@ -74,12 +74,13 @@
       "windows": {"prefix": "Lantern-Setup-", "suffix": ".exe"},
       "linux": {"suffix": "-linux-x86_64.tar.gz"},
       "features": [
-        ["Image", "Files", "PowerPoint, .odp, .key, PDF and pictures. Every slide is drawn in the resolution of the output."],
-        ["List", "Edit and Live", "Slide list with thumbnails, on air and next, large GO+ and GO−, blackout, notes and clocks. In Live nothing can be changed by accident."],
-        ["Next", "Transitions and builds", "Push, wipe, cover, zoom, dissolve and more play as in PowerPoint, or as chosen for a slide. With each GO, shapes and bullet points fly, fade, wipe or zoom in and out. Morph moves pictures, shapes and text to their new place. Emphasis effects and motion paths are not played."],
+        ["Image", "Files", "PowerPoint, .odp, .key, PDF and pictures, several presentations in one show. Every slide is drawn in the resolution of the output."],
+        ["List", "Edit and Live", "Slide list with thumbnails, on air and next, large GO+ and GO−, blackout, notes and clocks. Search slides, skip them or drag them to another place, also in the PowerPoint file. In Live nothing can be changed by accident."],
+        ["Next", "Transitions and builds", "Push, wipe, cover, zoom, dissolve and more play as in PowerPoint, or as chosen for a slide. With each GO, shapes and bullet points fly, fade, wipe or zoom in and out. Morph moves pictures, shapes and text to their new place. Motion paths and emphasis play too, and what repeats without end goes on until the next slide."],
         ["Video", "Video and sound", "Videos in slides play in their place with their sound: at once, with a click or with GO. At the end they hold, loop or go on."],
-        ["Clock", "GO or timecode", "Trigger slides with a button, a clicker, OSC or Show Master, or at timecode (LTC, MTC, RTP-MIDI)."],
-        ["Screen", "Outputs", "Full screen on one display or several, and as an NDI source. A moving test picture and a sound test for each output for setting up."],
+        ["Clock", "GO or timecode", "Trigger slides with a button, a clicker, OSC or Show Master, or at timecode (LTC, MTC, RTP-MIDI). Or let slides go on after a time, as a loop too."],
+        ["Screen", "Outputs", "Full screen on one display or several, and as an NDI source. A moving test picture and a sound test for each output for setting up. Keystone, position, cut-off edges and brightness for each display."],
+        ["Shape", "Over the slides", "Names with a second line, a logo, a clock or a countdown, also as an NDI source of their own with transparency. A pause picture comes at the press of a button, and the show stays where it is."],
         ["Eye", "Preview output", "What the next GO brings, full screen on a display of its own, as its own NDI source, or both. A blackout does not touch it."],
         ["Text", "Stage display", "Time, countdown, messages, the slide now and next and the notes, on a display, over NDI or in a browser."],
         ["Network", "Web remote and show log", "A remote page for a phone or tablet. Every cue is logged with time of day and timecode."]
