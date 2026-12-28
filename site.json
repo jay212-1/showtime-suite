@@ -20,9 +20,8 @@
     ],
     "links": [
       ["blueprint", "pulse", "Blueprint exports the devices of a production, Pulse takes them over with matching checks."],
-      ["blueprint", "maestro", "A Blueprint setlist becomes a list of songs in Maestro."],
+      ["blueprint", "maestro", "A Blueprint setlist becomes songs in Maestro, a project for each."],
       ["maestro", "showmaster", "Maestro exports click, cues and stems as audio files, Show Master plays them."],
-      ["showmaster", "maestro", "Show Master sends timecode, Maestro's conductor screens follow it."],
       ["showmaster", "lantern", "A cue in Show Master fires GO, a slide or blackout in Lantern."],
       ["showmaster", "beamweave", "A cue in Show Master fires GO, a scene or blackout in Beamweave."],
       ["pulse", "showmaster", "When a device turns red in Pulse, Show Master can show it in its window and on the tablets."]
@@ -188,23 +187,22 @@
       "on": "#210e02",
       "icon": "Metronome",
       "releases": "jay212-1/maestro-releases",
-      "tagline": "Click tracks with cues and announcements, and the conductor screen.",
-      "intro": "Makes the click tracks for the band: click, cues and spoken announcements, fitted to the recording of each song and exported as audio files. In the show Maestro plays no sound itself. Show Master or another player plays the files, and Maestro's conductor screens follow the timecode.",
+      "tagline": "Click tracks with cues and announcements, and the conductor screen as a video.",
+      "intro": "Makes the click tracks for the band: click, cues and spoken announcements, fitted to the recording of each song and exported as audio files, with a video for the conductor if you like. Every song is a project of its own. In the show Maestro plays nothing itself: Show Master or another player plays the files.",
       "macos": {"suffix": ".dmg"},
       "windows": {"prefix": "Maestro-Setup-", "suffix": ".exe"},
       "linux": {"suffix": "-linux-x86_64.tar.gz"},
       "features": [
-        ["Music", "Songs from their recordings", "Import the audio files of a song and give each a role: click, drums, bass, pads and so on. WAV, AIFF, FLAC, MP3, M4A and CAF."],
-        ["Search", "Tempo detection", "Finds tempo, tempo changes, 3/4 or 4/4 and bar 1. Listen to it with the click and correct it on the timeline. Other time signatures are set by hand."],
+        ["List", "A list of songs", "Every song is a file of its own. Sort them by title, tempo, length or date, search, or put them in your own order. Shows from Maestro 1 are split into songs, the old file stays."],
+        ["Music", "Songs from their recordings", "Drop a recording and Maestro makes a song and finds its tempo. Add stems and give each a role: click, drums, bass, pads and so on. WAV, AIFF, FLAC, MP3, M4A and CAF."],
+        ["Search", "Tempo detection", "Finds tempo, tempo changes, 3/4 or 4/4 and bar 1, also of a band that plays freely. Where the music is unclear, tap along and detect again."],
         ["Metronome", "The click", "Follows a tempo map or every single beat of a freely played song. Three sounds, with levels for the first beat, the others and the ones between."],
-        ["Flag", "Cues and announcements", "Cues at a bar with a colour and a streamer that counts in. Announcements and count-in are spoken in German, English or French, or come from your own files."],
-        ["Export", "Export", "WAV with any number of channels, or MP3. One file per song or for the whole setlist, and each channel carries what you choose: click, cues, stems or silence."],
-        ["Screen", "Conductor screen", "Bar, beat, tempo, the cue now and the next one, on a monitor of its own and as an NDI source."],
-        ["Clock", "Follows timecode", "MTC over RTP-MIDI, or LTC on an audio input. Show Master sends both."],
-        ["Lock", "Edit and Show", "Show locks the setlist and displays the timecode, the song with bar and beat, and what comes next."]
+        ["Flag", "Cues and announcements", "Cues at a bar with a colour. Announcements and count-in are spoken in German, English or French, or come from your own files."],
+        ["Export", "Audio export", "WAV with up to 64 channels, or MP3, for one song or several at once. Each channel carries what you choose: click, cues, stems or silence."],
+        ["Video", "Conductor video", "Bar and beat, the cue now and the next one, and streamers that run into the cues, as an MP4 of the same length as the audio file. Up to 4K and 60 pictures per second."]
       ],
-      "needs": ["NDI output needs the NDI runtime, for example from the free NDI Tools.", "Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
-      "shots": ["Edit: the setlist, and a song's timeline with its tempo, cues and stems.", "Export: which channels the files carry, their format and the songs.", "The conductor screen: bar and beat, the next cue and the line that runs towards it."]
+      "needs": ["Linux: 64-bit Intel or AMD, Ubuntu 22.04 or newer, or another distribution with glibc 2.31 or newer."],
+      "shots": ["The start window: all songs with tempo, length and audio files.", "A song: its timeline with cues and recording, and the tempo Maestro found.", "Export: the conductor screen as a video, with a preview."]
     },
     {
       "id": "trace",
